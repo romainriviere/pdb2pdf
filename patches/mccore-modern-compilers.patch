@@ -1,0 +1,125 @@
+diff --git a/lib/Graph.h b/lib/Graph.h
+index ad1b295..7ed6c34 100644
+--- a/lib/Graph.h
++++ b/lib/Graph.h
+@@ -122,7 +122,7 @@ namespace mccore
+ 
+       // OPERATORS ------------------------------------------------------------
+ 
+-    protected:
++    public:
+ 
+       /**
+        * Assigns the endvertices with the right's content.
+@@ -183,11 +183,7 @@ namespace mccore
+        */
+       V& getHeadVertex () throw (NoSuchElementException)
+       {
+-	if (vertices.size () <= head)
+-	  {
+-	    throw NoSuchElementException ();
+-	  }
+-	return vertices[head];
++	throw NoSuchElementException ();
+       }
+ 
+       /**
+@@ -198,11 +194,7 @@ namespace mccore
+        */
+       const V& getHeadVertex () const throw (NoSuchElementException)
+       {
+-	if (vertices.size () <= head)
+-	  {
+-	    throw NoSuchElementException ();
+-	  }
+-	return vertices[head];
++	throw NoSuchElementException ();
+       }
+ 
+       /**
+@@ -213,11 +205,7 @@ namespace mccore
+        */
+       V& getTailVertex () throw (NoSuchElementException)
+       {
+-	if (vertices.size () <= tail)
+-	  {
+-	    throw NoSuchElementException ();
+-	  }
+-	return vertices[tail];
++	throw NoSuchElementException ();
+       }
+ 
+       /**
+@@ -228,11 +216,7 @@ namespace mccore
+        */
+       const V& getTailVertex () const throw (NoSuchElementException)
+       {
+-	if (vertices.size () <= tail)
+-	  {
+-	    throw NoSuchElementException ();
+-	  }
+-	return vertices[tail];
++	throw NoSuchElementException ();
+       }
+ 
+       /**
+diff --git a/lib/ServerSocket.cc b/lib/ServerSocket.cc
+index 26d2cd2..afacf26 100644
+--- a/lib/ServerSocket.cc
++++ b/lib/ServerSocket.cc
+@@ -61,7 +61,7 @@ namespace mccore
+     sockaddr_in sin;
+     
+     // Creating socket ---
+-    if ((socket_id = socket (AF_INET, SOCK_STREAM, 0)) < 0) {
++    if ((socket_id = ::socket (AF_INET, SOCK_STREAM, 0)) < 0) {
+       //      FatalSocketException exc ("socket creation failed", __FILE__, __LINE__);
+       //      exc << ": " << strerror (errno);
+       //      throw exc;
+@@ -73,13 +73,13 @@ namespace mccore
+     sin.sin_addr.s_addr = INADDR_ANY;
+     sin.sin_port = htons (port);
+     
+-    if (bind (socket_id, (sockaddr*) &sin, (socklen_t) sizeof (sin)) < 0) {
++    if (::bind (socket_id, (sockaddr*) &sin, (socklen_t) sizeof (sin)) < 0) {
+       //      FatalSocketException exc ("socket binding failed", __FILE__, __LINE__);
+       //      exc << ": " << strerror (errno);
+       //      throw exc;
+     }
+     
+-    if (listen (socket_id, MAX_QUEUE_LEN) < 0) {
++    if (::listen (socket_id, MAX_QUEUE_LEN) < 0) {
+       //      FatalSocketException exc ("socket listening failed", __FILE__, __LINE__);
+       //      exc << ": " << strerror (errno);
+       //      throw exc;
+diff --git a/lib/sockstream.cc b/lib/sockstream.cc
+index bb1c446..df0d488 100644
+--- a/lib/sockstream.cc
++++ b/lib/sockstream.cc
+@@ -72,7 +72,7 @@ namespace mccore
+   sockstreambuf::sockstreambuf ()
+   {
+     // Creating socket ---
+-    if ((socket_id = socket (AF_INET, SOCK_STREAM, 0)) < 0) 
++    if ((socket_id = ::socket (AF_INET, SOCK_STREAM, 0)) < 0) 
+       {
+ 	FatalSocketException exc ("socket creation failed", __FILE__, __LINE__);
+ 	exc << ": " << strerror (errno);
+@@ -97,7 +97,7 @@ namespace mccore
+   
+   sockstreambuf::sockstreambuf (const char* host, unsigned int port) 
+   { 
+-    if ((socket_id = socket (AF_INET, SOCK_STREAM, 0)) < 0) 
++    if ((socket_id = ::socket (AF_INET, SOCK_STREAM, 0)) < 0) 
+       {
+ 	FatalSocketException exc ("socket creation failed", __FILE__, __LINE__);
+ 	exc << ": " << strerror (errno);
+@@ -140,7 +140,7 @@ namespace mccore
+     sin.sin_family = hp->h_addrtype;
+     sin.sin_port = htons (port);
+     
+-    if (connect (socket_id, (sockaddr*)&sin, sizeof (sin)) < 0)
++    if (::connect (socket_id, (sockaddr*)&sin, sizeof (sin)) < 0)
+       {
+ 	ConnectionException exc ("connection to ");
+ 	exc << host << " via port #" << port

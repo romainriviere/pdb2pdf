@@ -10,16 +10,21 @@ Cliquer
   Licensed under the GNU General Public License v2 or later.
   See cliquer/LICENSE and cliquer/README.
 
-nauty
+nauty 2.2
   Copyright Brendan McKay. Redistribution subject to the notice in
-  nauty22/nauty.h. Do not remove the copyright notice.
+  nauty22/nauty.h. Built from the historical nauty22 tarball via
+  scripts/build-deps.sh (Internet Archive mirror of the ANU distribution).
 
-mccore (headers under deps/include)
+mccore 2.0.0
   Copyright Institut de recherche en immunologie et en cancérologie /
-  Laboratoire de Biologie Informatique et Théorique.
-  Free software under GNU GPL / LGPL terms as stated in the headers.
+  Laboratoire de Biologie Informatique et Théorique / Université de Montréal.
+  Free software under GNU GPL terms as stated in the headers.
+  Upstream: https://github.com/major-lab/mccore
+  Built by scripts/build-deps.sh with patches/mccore-modern-compilers.patch.
 
-PDFlib — NOT included
-  PDFlib is proprietary software (PDFlib GmbH). Binary libraries and headers
-  from a local install are intentionally omitted from this archive.
-  Obtain PDFlib separately under a valid license to build pdb2pdf.
+PDFlib Lite 7.0.5p3
+  Copyright (c) Thomas Merz and PDFlib GmbH. Subject to the PDFlib Lite
+  license (freeware under conditions; not the commercial PDFlib product).
+  Upstream mirror used by scripts/build-deps.sh:
+  https://github.com/Distrotech/PDFlib-Lite
+  Binaries are NOT committed to this repository; run `make deps` locally.

@@ -8,6 +8,7 @@
 
 #include "Gor.h"
 
+#include <cstring>
 #include <sstream>
 
 namespace nauty {
@@ -245,8 +246,8 @@ void Gor::subdigraph2string (set< set< int > > &sub_set, int max_order, vector< 
     }
     
     *ptr = '\0';
-    char *buffer2 = new char[strlen (buffer) + 1];
-    strcpy (buffer2, buffer);
+    char *buffer2 = new char[std::strlen (buffer) + 1];
+    std::strcpy (buffer2, buffer);
     delete[] buffer;
     out->push_back (buffer2);
   }
