@@ -1,0 +1,15 @@
+*.o
+*.a
+*.dylib
+*.dSYM/
+pdb2pdf
+cliquer/cl
+cliquer/testcases
+cliquer/test-cliquer
+.DS_Store
+deps/lib/
+deps/lib64/
+deps/bin/
+*.pdf
+!examples/*.pdf
+!examples/**/*.pdf

@@ -1,0 +1,25 @@
+Third-party components
+======================
+
+pdb2pdf (application code)
+  Copyright © 2006 Laboratoire de Bioinformatique Fonctionnelle et Structurale,
+  Université de Montréal. Author: Romain Rivière.
+
+Cliquer
+  Copyright (C) 2002 Sampo Niskanen, Patric Östergård.
+  Licensed under the GNU General Public License v2 or later.
+  See cliquer/LICENSE and cliquer/README.
+
+nauty
+  Copyright Brendan McKay. Redistribution subject to the notice in
+  nauty22/nauty.h. Do not remove the copyright notice.
+
+mccore (headers under deps/include)
+  Copyright Institut de recherche en immunologie et en cancérologie /
+  Laboratoire de Biologie Informatique et Théorique.
+  Free software under GNU GPL / LGPL terms as stated in the headers.
+
+PDFlib — NOT included
+  PDFlib is proprietary software (PDFlib GmbH). Binary libraries and headers
+  from a local install are intentionally omitted from this archive.
+  Obtain PDFlib separately under a valid license to build pdb2pdf.
